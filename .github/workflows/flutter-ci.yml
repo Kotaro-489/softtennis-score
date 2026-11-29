@@ -27,6 +27,11 @@ jobs:
       - name: Flutter Pub Get
         run: flutter pub get
 
+      - name: Verify public release files
+        run: |
+          python3 ../scripts/check_release.py
+          python3 -m unittest discover -s ../scripts -p 'test_*.py'
+
       - name: Dart Format
         run: dart format --set-exit-if-changed lib test integration_test
 
@@ -116,3 +121,6 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$WATCH_APP/Info.plist")" = 'com.kotaro489.softtennisscore.watchapp'
           test "$(/usr/libexec/PlistBuddy -c 'Print :WKCompanionAppBundleIdentifier' "$WATCH_APP/Info.plist")" = 'com.kotaro489.softtennisscore'
           xcrun lipo -archs "$WATCH_BINARY" | grep -w armv7k
+
+      - name: Verify App Store archive metadata and privacy resources
+        run: python3 ../scripts/check_release.py --archive build/SoftTennisScore.xcarchive

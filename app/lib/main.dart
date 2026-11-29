@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'providers/app_providers.dart';
 import 'views/analytics_view.dart';
 import 'views/create_match_view.dart';
 import 'views/history_view.dart';
 import 'views/score_view.dart';
+import 'views/app_info_view.dart';
 
 void main() => runApp(const ProviderScope(child: SoftTennisScoreApp()));
 
@@ -15,6 +17,9 @@ class SoftTennisScoreApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'SoftTennis Score',
+    locale: const Locale('ja'),
+    supportedLocales: const [Locale('ja')],
+    localizationsDelegates: GlobalMaterialLocalizations.delegates,
     theme: ThemeData(
       colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
       useMaterial3: true,
@@ -73,6 +78,7 @@ class _AppHomeState extends ConsumerState<AppHome> {
           ),
           const MatchHistoryView(),
           const AnalyticsView(),
+          const AppInfoView(),
         ],
       ),
       bottomNavigationBar: NavigationBar(
@@ -82,6 +88,7 @@ class _AppHomeState extends ConsumerState<AppHome> {
           NavigationDestination(icon: Icon(Icons.sports_tennis), label: '試合'),
           NavigationDestination(icon: Icon(Icons.history), label: '履歴'),
           NavigationDestination(icon: Icon(Icons.insights), label: '集計'),
+          NavigationDestination(icon: Icon(Icons.info_outline), label: 'アプリ情報'),
         ],
       ),
     );
