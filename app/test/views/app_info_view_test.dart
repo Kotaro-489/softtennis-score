@@ -43,10 +43,14 @@ void main() {
 
   for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {
     testWidgets('${platform.name}の文字2倍・ダーク表示でも確認後だけ問い合わせ先を開く', (tester) async {
+      tester.view.physicalSize = const Size(320, 568);
+      tester.view.devicePixelRatio = 1;
       tester.binding.platformDispatcher.textScaleFactorTestValue = 2;
       tester.binding.platformDispatcher.platformBrightnessTestValue =
           Brightness.dark;
       addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
         tester.binding.platformDispatcher.clearTextScaleFactorTestValue();
         tester.binding.platformDispatcher.clearPlatformBrightnessTestValue();
       });
@@ -67,7 +71,8 @@ void main() {
         ),
       );
       final contact = find.text('お問い合わせ・不具合報告');
-      await tester.ensureVisible(contact);
+      await tester.scrollUntilVisible(contact, 200);
+      await tester.pumpAndSettle();
       await tester.tap(contact);
       await tester.pumpAndSettle();
       expect(find.textContaining('投稿内容は公開されます'), findsOneWidget);
