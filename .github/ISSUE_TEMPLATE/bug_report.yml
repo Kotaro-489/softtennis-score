@@ -1,0 +1,23 @@
+name: 不具合報告
+description: アプリの不具合を報告する（投稿内容は公開されます）
+title: "[不具合] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        この投稿は公開されます。実名・メールアドレス・Apple Account・試合データ・署名情報は書かないでください。
+        スクリーンショットは架空の選手名を使い、個人情報が写らないようにしてください。
+  - type: input
+    id: environment
+    attributes:
+      label: 利用環境
+      description: 機種名・OS・アプリのバージョン（端末のシリアル番号は不要です）
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順と起きたこと
+      description: どの操作で何が起きたか、期待していた動作と合わせて記載してください。
+    validations:
+      required: true

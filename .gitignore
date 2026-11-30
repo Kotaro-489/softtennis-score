@@ -27,3 +27,30 @@ app/ios/Flutter/ephemeral/
 # ---------- Environment ----------
 .env
 .env.*
+
+# Signing credentials, account details and real user data stay local.
+*.p8
+*.p12
+*.pfx
+*.pem
+*.key
+*.cer
+*.der
+*.mobileprovision
+*.provisionprofile
+*.jks
+*.keystore
+**/key.properties
+**/ExportOptions.local.plist
+**/Signing.local.xcconfig
+release-private/
+*.ipa
+*.xcarchive/
+*.dSYM/
+*.xcresult/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+__pycache__/

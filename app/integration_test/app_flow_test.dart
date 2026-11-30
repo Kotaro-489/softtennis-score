@@ -86,5 +86,11 @@ void main() {
       '1',
     );
     expect(find.text('ダブルフォルトを記録しました'), findsOneWidget);
+
+    await tester.tap(find.text('アプリ情報').last);
+    await pumpUi(tester);
+    await tester.tap(find.text('プライバシーポリシー'));
+    await pumpUi(tester);
+    expect(find.textContaining('開発者による収集と外部への送信'), findsOneWidget);
   });
 }
